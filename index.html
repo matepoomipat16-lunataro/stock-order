@@ -68,7 +68,7 @@ b.textContent+=t});</script>
 <header id="hd">
  <div class="row ctl">
   <select id="store" class="grow"></select>
-  <button id="bUp" data-adm="1" class="p">⬆ อัพไฟล์ Excel</button><button id="bHx" data-adm="1">🧾 อัพประวัติบิล</button><button id="bGf" data-adm="1">🎁 อัพของแถม</button><input type="file" id="fileGf" accept=".xlsx,.xlsm,.xls" hidden><button id="bSS" data-adm="1">🏬 อัพสต็อคร้าน</button><input type="file" id="fileHx" accept=".xlsx,.xlsm,.xls" multiple hidden><span class="mu" id="ver">v55</span>
+  <button id="bUp" data-adm="1" class="p">⬆ อัพไฟล์ Excel</button><button id="bHx" data-adm="1">🧾 อัพประวัติบิล</button><button id="bGf" data-adm="1">🎁 อัพของแถม</button><input type="file" id="fileGf" accept=".xlsx,.xlsm,.xls" hidden><button id="bSS" data-adm="1">🏬 อัพสต็อคร้าน</button><input type="file" id="fileHx" accept=".xlsx,.xlsm,.xls" multiple hidden><span class="mu" id="ver">v56</span>
   <input type="file" id="file" accept=".xlsx,.xlsm,.xls" hidden>
  </div>
  <div id="storeTag" class="tag ctl"></div>
@@ -112,7 +112,7 @@ const GAS=typeof google!=='undefined'&&google.script&&google.script.run;if(GAS)d
 const run0=(fn,...a)=>new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a));
 const run=async(fn,...a)=>{for(let i=0;;i++){try{return await run0(fn,...a)}catch(e){const m=String(e&&e.message||e);if(i<3&&(m.indexOf('ล็อก')>=0||/lock/i.test(m))){setStat('มีกระบวนการอื่นกำลังบันทึกอยู่ รอสักครู่แล้วลองใหม่อัตโนมัติ ('+(i+1)+'/3)…');await new Promise(r=>setTimeout(r,6000));continue}throw e}}};
 const setStat=t=>{$('stat').textContent=t};
-$('ver').textContent='v55 ✓ '+(GAS?'Sheet':'local');
+$('ver').textContent='v56 ✓ '+(GAS?'Sheet':'local');
 let _dr=null;
 function dlg(msg,o){o=o||{};return new Promise(res=>{if(_dr){_dr(false);_dr=null}$('dmsg').textContent=String(msg);const ta=$('dta');ta.hidden=!o.text;if(o.text){ta.value=o.text}$('dno').hidden=!o.ask;$('dok').textContent=o.ask?'ตกลง':'ปิด';$('dlg').hidden=false;_dr=res;if(o.text){try{ta.focus();ta.select()}catch(e){}}})}
 const ask=m=>dlg(m,{ask:true});
@@ -525,11 +525,16 @@ function emOpen(s,c){const p=D.products.find(x=>x.c===c);if(!p)return;E[s]=E[s]|
  let h='';
  if(SM==='s')h=`<div class="mu">สต็อคร้าน (ลัง / แพ็ค / ชิ้น)</div><div class="g3">${emIn('em0',e.s[0],'ลัง')}${emIn('em1',e.s[1],'แพ็ค',dsh)}${emIn('em2',e.s[2],'ชิ้น')}</div>`;
  else h=`<div class="mu">จำนวนสั่ง (ลัง / แพ็ค / ชิ้น)</div><div class="g3">${emIn('em0',e.o[0],'ลัง')}${emIn('em1',e.o[1],'แพ็ค',dsh)}${emIn('em2',e.o[2],'ชิ้น')}</div><div class="mu">ปรับปรุงราคา (ลัง / ชิ้น) เว้นว่าง = ไม่ปรับ</div><div class="g3">${emIn('ea0',a[0],'฿/ลัง')}${emIn('ea1',a[1],'฿/ชิ้น')}</div>`;
- $('emB').innerHTML=h;$('emM').textContent=t.sent?'⚠ ร้านนี้ส่งออร์เดอร์ไปแล้ว การแก้ไขนี้จะไม่เปลี่ยนออร์เดอร์ที่ส่งไปก่อนหน้า':t.fin?'ร้านนี้จบงานแล้ว การแก้ไขจะบันทึกทับข้อมูลที่จบงานไว้':'';
+ {const q=e.n||['','',''],pq=q[0]==='price'||q[0]==='promo',pv=nqv(q);
+ h+=`<div class="mu" style="margin-top:6px">\u0e2b\u0e21\u0e32\u0e22\u0e40\u0e2b\u0e15\u0e38</div><select id="en0"><option value="">- \u0e44\u0e21\u0e48\u0e21\u0e35\u0e2b\u0e21\u0e32\u0e22\u0e40\u0e2b\u0e15\u0e38 -</option>${Object.keys(NT).map(k=>`<option value="${k}"${q[0]===k?' selected':''}>${NT[k]}</option>`).join('')}</select><div id="enx" class="mu" style="margin-top:6px"><div id="enxe" hidden><label>\u0e27\u0e31\u0e19\u0e2b\u0e21\u0e14\u0e2d\u0e32\u0e22\u0e38 <input type="date" id="en1" value="${qa(q[1])}"></label></div><input type="text" id="en2" placeholder="\u0e23\u0e30\u0e1a\u0e38..." value="${q[0]==='other'?qa(q[2]):''}" hidden style="width:100%"><div id="enxp" hidden><div id="enpl"></div><div class="g3">${['\u0e25\u0e31\u0e07','\u0e41\u0e1e\u0e47\u0e04','\u0e0a\u0e34\u0e49\u0e19'].map((l,i)=>`<input type="number" inputmode="decimal" step="any" id="enp${i}" placeholder="${l}" value="${pq?qa(pv[i]||''):''}">`).join('')}</div></div></div>`}
+ $('emB').innerHTML=h;
+ {const se=$('en0'),sync=()=>{const v=se.value;$('enxe').hidden=v!=='expiry';$('en2').hidden=v!=='other';$('enxp').hidden=!(v==='price'||v==='promo');$('enpl').textContent=NQL[v]||''};se.onchange=()=>{sync();$('en1').value=$('en1').value;if(se.value!=='expiry')$('en1').value='';if(se.value!=='other')$('en2').value='';[0,1,2].forEach(i=>{$('enp'+i).value=''})};sync()}
+ $('emM').textContent=t.sent?'⚠ ร้านนี้ส่งออร์เดอร์ไปแล้ว การแก้ไขนี้จะไม่เปลี่ยนออร์เดอร์ที่ส่งไปก่อนหน้า':t.fin?'ร้านนี้จบงานแล้ว การแก้ไขจะบันทึกทับข้อมูลที่จบงานไว้':'';
  $('em').hidden=false}
 $('emN').onclick=()=>{$('em').hidden=true;EM=null};
 $('emK').onclick=async()=>{if(!EM)return;const{s,c,m}=EM,p=D.products.find(x=>x.c===c),e=E[s][c],g=i=>($(i)?$(i).value.trim():'');
  if(m==='s')e.s=[g('em0'),p.sh?g('em1'):e.s[1],g('em2')];else{e.o=[g('em0'),p.sh?g('em1'):e.o[1],g('em2')];e.a=[g('ea0'),g('ea1')]}
+ {const nt=$('en0')?$('en0').value:'';e.n=e.n||['','',''];if(!nt)e.n=['','',''];else{const pv=[0,1,2].map(i=>g('enp'+i));e.n=[nt,nt==='expiry'?g('en1'):'',nt==='other'?g('en2'):(nt==='price'||nt==='promo')&&pv.some(x=>x!=='')?pv.join('|'):'']}}
  e.sv=snap(e);e.lk=true;ls.set('tm_entries',E);
  const t=ST[s]||{};
  try{if(GAS&&t.fin){setStat('กำลังบันทึกลง Google Sheet…');await run('replaceStore',s,JSON.stringify(entryRows(s)),JSON.stringify(PR[s]||{}));setStat('แก้ไขและบันทึกลง Google Sheet แล้ว ✓')}else setStat('แก้ไขแล้ว')}

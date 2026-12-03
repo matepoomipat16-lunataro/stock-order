@@ -47,7 +47,7 @@ main{padding:10px;max-width:900px;margin:auto}
 #ib{position:fixed;inset:0;z-index:97;background:var(--bg);overflow:auto}#ib[hidden]{display:none}#ib .ibh{display:flex;gap:6px;align-items:center;padding:10px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--bd)}#ibb{padding:10px;max-width:900px;margin:auto}.oc{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;margin-bottom:10px}.oc.pend{border-color:#e08a00;box-shadow:0 0 0 2px rgba(224,138,0,.25)}.oc .t{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.oc .st{font-size:12px;border-radius:10px;padding:2px 8px;background:#e08a00;color:#fff}.oc .st.d{background:var(--ok)}.oc .ol{margin-top:8px;overflow-x:auto}.oc .act{justify-content:flex-end}#ibp{padding:16px}#ibp input{padding:8px;font-size:16px;margin:8px 0;width:100%;box-sizing:border-box}
 #dlg{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}#dlg[hidden]{display:none}
 .dbox{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:16px;max-width:420px;width:100%;max-height:85vh;overflow:auto}#dmsg{white-space:pre-wrap;margin-bottom:12px}#dta{width:100%;height:160px;margin-bottom:10px}.dbt{display:flex;gap:8px;justify-content:flex-end}
-.adj{margin-top:8px}.adj summary{cursor:pointer;list-style:none;font-size:13px;color:var(--mu)}.adj summary::-webkit-details-marker{display:none}.adj summary::before{content:"\25B8 "}.adj[open] summary::before{content:"\25BE "}.adj summary .mu{font-weight:600;color:var(--pro)}
+.adj{margin-top:8px}.adj summary{cursor:pointer;list-style:none;display:inline-block;font:inherit;color:var(--bad);font-weight:600;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:7px 9px}.adj summary::-webkit-details-marker{display:none}.adj summary::before{content:none}.adj[open] summary{border-color:var(--bad)}.adj summary .mu{font-weight:600;color:inherit}.nq[hidden]{display:none}.nq input{width:100%;min-width:0}
 .adg{font-size:12.5px;margin-top:6px;color:var(--mu)}.adg b{color:var(--tx)}.adf{font-size:12px;font-weight:600;color:var(--mu);text-align:center}.adf.pos{color:var(--ok)}.adf.neg{color:var(--bad)}
 .in3 input[data-t="a"]{background:#e6eeff;border-color:#9fb6ee}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .in3 input[data-t="a"]{background:#1f2f55;border-color:#3d5aa0}}
@@ -68,7 +68,7 @@ b.textContent+=t});</script>
 <header id="hd">
  <div class="row ctl">
   <select id="store" class="grow"></select>
-  <button id="bUp" data-adm="1" class="p">⬆ อัพไฟล์ Excel</button><button id="bHx" data-adm="1">🧾 อัพประวัติบิล</button><button id="bGf" data-adm="1">🎁 อัพของแถม</button><input type="file" id="fileGf" accept=".xlsx,.xlsm,.xls" hidden><button id="bSS" data-adm="1">🏬 อัพสต็อคร้าน</button><input type="file" id="fileHx" accept=".xlsx,.xlsm,.xls" multiple hidden><span class="mu" id="ver">v54</span>
+  <button id="bUp" data-adm="1" class="p">⬆ อัพไฟล์ Excel</button><button id="bHx" data-adm="1">🧾 อัพประวัติบิล</button><button id="bGf" data-adm="1">🎁 อัพของแถม</button><input type="file" id="fileGf" accept=".xlsx,.xlsm,.xls" hidden><button id="bSS" data-adm="1">🏬 อัพสต็อคร้าน</button><input type="file" id="fileHx" accept=".xlsx,.xlsm,.xls" multiple hidden><span class="mu" id="ver">v55</span>
   <input type="file" id="file" accept=".xlsx,.xlsm,.xls" hidden>
  </div>
  <div id="storeTag" class="tag ctl"></div>
@@ -112,7 +112,7 @@ const GAS=typeof google!=='undefined'&&google.script&&google.script.run;if(GAS)d
 const run0=(fn,...a)=>new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[fn](...a));
 const run=async(fn,...a)=>{for(let i=0;;i++){try{return await run0(fn,...a)}catch(e){const m=String(e&&e.message||e);if(i<3&&(m.indexOf('ล็อก')>=0||/lock/i.test(m))){setStat('มีกระบวนการอื่นกำลังบันทึกอยู่ รอสักครู่แล้วลองใหม่อัตโนมัติ ('+(i+1)+'/3)…');await new Promise(r=>setTimeout(r,6000));continue}throw e}}};
 const setStat=t=>{$('stat').textContent=t};
-$('ver').textContent='v54 ✓ '+(GAS?'Sheet':'local');
+$('ver').textContent='v55 ✓ '+(GAS?'Sheet':'local');
 let _dr=null;
 function dlg(msg,o){o=o||{};return new Promise(res=>{if(_dr){_dr(false);_dr=null}$('dmsg').textContent=String(msg);const ta=$('dta');ta.hidden=!o.text;if(o.text){ta.value=o.text}$('dno').hidden=!o.ask;$('dok').textContent=o.ask?'ตกลง':'ปิด';$('dlg').hidden=false;_dr=res;if(o.text){try{ta.focus();ta.select()}catch(e){}}})}
 const ask=m=>dlg(m,{ask:true});
@@ -185,10 +185,13 @@ function hxHTML(p){const L=(HX[cur()]||{})[p.c];
  if(ch!=null&&Math.abs(ch)>=0.05)t+=` · <span class="${ch>0?'up':'dn'}">ราคาตอนนี้ ${ch>0?'+':''}${ch.toFixed(1)}%</span>`;
  if(L[1])t+=`<div class="mu">ก่อนหน้า ${dmyy(L[1][0])} · ${qtyTxt(p,L[1][2])} · ${f2(L[1][5])}/ลัง${L[1][6]?' (ปรับปรุง)':''}</div>`;
  return `<details data-c="${p.c}"${HXOPEN.has(cur()+'|'+p.c)?' open':''}><summary>🧾 <b>ซื้อครั้งสุดท้าย ${dmyy(a[0])}</b> <span class="mu">· กดดูรายละเอียด</span></summary><div>${t}<div class="mu">บิล ${esc(a[1])}</div></div></details>`}
-const NT={new:'สินค้าใหม่',price:'ปรับราคาขาย',expiry:'ใกล้หมดอายุ',other:'อื่นๆ'};
+const NT={new:'สินค้าใหม่',price:'ปรับราคาขาย',promo:'จัดโปรโมชั่น',expiry:'ใกล้หมดอายุ',other:'อื่นๆ'};
+const NQL={price:'ราคาขายใหม่ (ลัง / แพ็ค / ชิ้น)',promo:'ราคาโปรโมชั่น (ลัง / แพ็ค / ชิ้น)'};
+const nqv=q=>String(q&&q[2]||'').split('|');
+const nqTxt=q=>{const v=nqv(q),L=['ลัง','แพ็ค','ชิ้น'],o=[];v.forEach((x,i)=>{if(String(x).trim()!=='')o.push(L[i]+' '+x)});return o.join(' · ')};
 function daysLeft(d){if(!d)return null;const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(d+'T00:00:00')-t)/864e5)}
 function daysTxt(v){return v==null?'ยังไม่ระบุวันหมดอายุ':v>0?'เหลืออีก '+v+' วัน':v===0?'หมดอายุวันนี้':'หมดอายุแล้ว '+(-v)+' วัน'}
-function noteTxt(e){const q=e.n||['','',''];if(!q[0])return '';if(q[0]==='expiry')return NT.expiry+(q[1]?' '+dmyy(q[1])+' ('+daysTxt(daysLeft(q[1]))+')':' (ยังไม่ระบุวัน)');if(q[0]==='other')return 'อื่นๆ'+(q[2]?': '+q[2]:'');return NT[q[0]]||''}
+function noteTxt(e){const q=e.n||['','',''];if(!q[0])return '';if(q[0]==='expiry')return NT.expiry+(q[1]?' '+dmyy(q[1])+' ('+daysTxt(daysLeft(q[1]))+')':' (ยังไม่ระบุวัน)');if(q[0]==='other')return 'อื่นๆ'+(q[2]?': '+q[2]:'');if(q[0]==='price'||q[0]==='promo'){const t=nqTxt(q);return NT[q[0]]+(t?': '+t:'')}return NT[q[0]]||''}
 const qa=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const saveST=()=>ls.set('tm_status',ST);
 function norm(){for(const s in E)for(const c in E[s]){const e=E[s][c];if(!e.a)e.a=['',''];if(!e.n)e.n=['','',''];if(e.sv===undefined){e.sv=snap(e);e.lk=true}else{try{const a=JSON.parse(e.sv);if(a.length<5){if(a.length<4)a[3]=['',''];a[4]=['','',''];e.sv=JSON.stringify(a)}}catch(x){}}}}
@@ -216,7 +219,7 @@ function cardHTML(p){
  <div class="pcs" id="pc${p.c}"></div>
  <details class="adj" data-c="${p.c}"${AOPEN.has(cur()+'|'+p.c)?' open':''}><summary>💲 ปรับปรุงราคา <span class="mu" id="ad${p.c}"></span></summary><div class="mu" style="margin-top:4px">ราคาปรับปรุง (ลัง / ชิ้น) และกำไร/ชิ้น เทียบราคาขายหน้าร้าน</div><div class="in3"><label>ปรับปรุงราคา</label><input type="number" inputmode="decimal" step="any" data-c="${p.c}" data-t="a" data-i="0" placeholder="ลัง" value="${ea[0]}"><input type="number" inputmode="decimal" step="any" data-c="${p.c}" data-t="a" data-i="1" placeholder="ชิ้น" value="${ea[1]}"><div class="adf" id="adf${p.c}">กำไร -</div></div><div class="adg" id="adg${p.c}">ส่วนต่างราคารวม -</div></details>
  <div class="act"><button class="nbtn" data-a="note" data-c="${p.c}" id="nb${p.c}">📝 หมายเหตุ</button><span class="bd" id="bd${p.c}"></span><button data-a="edit" data-c="${p.c}" id="be${p.c}">✏️ แก้ไข</button><button class="p" data-a="save" data-c="${p.c}" id="bs${p.c}">💾 บันทึก</button><button class="pc" data-close="1">✕ ปิด</button></div>
- <div class="np" id="np${p.c}"${NOPEN.has(p.c)?'':' hidden'}><select data-c="${p.c}" data-t="n" data-i="0"><option value="">- เลือกหมายเหตุ -</option>${Object.keys(NT).map(k=>`<option value="${k}"${en[0]===k?' selected':''}>${NT[k]}</option>`).join('')}</select><div class="nx" id="nx${p.c}" hidden><label>วันหมดอายุ <input type="date" data-c="${p.c}" data-t="n" data-i="1" value="${qa(en[1])}"></label> <span class="nd" id="nd${p.c}"></span></div><input type="text" id="nt${p.c}" data-c="${p.c}" data-t="n" data-i="2" placeholder="ระบุ..." value="${qa(en[2])}" hidden></div></div></div>`
+ <div class="np" id="np${p.c}"${NOPEN.has(p.c)?'':' hidden'}><select data-c="${p.c}" data-t="n" data-i="0"><option value="">- เลือกหมายเหตุ -</option>${Object.keys(NT).map(k=>`<option value="${k}"${en[0]===k?' selected':''}>${NT[k]}</option>`).join('')}</select><div class="nx" id="nx${p.c}" hidden><label>วันหมดอายุ <input type="date" data-c="${p.c}" data-t="n" data-i="1" value="${qa(en[1])}"></label> <span class="nd" id="nd${p.c}"></span></div><div class="nq" id="nq${p.c}"${en[0]==='price'||en[0]==='promo'?'':' hidden'}><div class="mu" id="nql${p.c}">${NQL[en[0]]||''}</div><div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px">${['ลัง','แพ็ค','ชิ้น'].map((l,i)=>`<input type="number" inputmode="decimal" step="any" data-c="${p.c}" data-t="np" data-i="${i}" placeholder="${l}" value="${en[0]==='price'||en[0]==='promo'?qa(nqv(en)[i]||''):''}">`).join('')}</div></div><input type="text" id="nt${p.c}" data-c="${p.c}" data-t="n" data-i="2" placeholder="ระบุ..." value="${en[0]==='other'?qa(en[2]):''}" hidden></div></div></div>`
 }
 function upd(p){
  const k=calc(p),e=ent(p.c)||{s:['','',''],o:['','',''],p:null};const cost=k.a?k.cpc:k.pc;
@@ -234,6 +237,7 @@ function upd(p){
  const nn=e.n||['','',''],nb=$('nb'+p.c);
  if(nb){nb.textContent='📝 '+(nn[0]?(nn[0]==='expiry'&&nn[1]?NT.expiry+' · '+daysTxt(daysLeft(nn[1])).replace('เหลืออีก ','เหลือ '):NT[nn[0]]):'หมายเหตุ');nb.classList.toggle('on',!!nn[0])}
  const nx=$('nx'+p.c),nt=$('nt'+p.c),nd=$('nd'+p.c);
+ const nq=$('nq'+p.c);if(nq){const pq=nn[0]==='price'||nn[0]==='promo';nq.hidden=!pq;$('nql'+p.c).textContent=NQL[nn[0]]||''}
  if(nx){nx.hidden=nn[0]!=='expiry';nt.hidden=nn[0]!=='other';if(nn[0]==='expiry'){const dl=nn[1]?daysLeft(nn[1]):null;nd.textContent=nn[1]?daysTxt(dl):'';nd.className='nd '+(dl==null?'':dl<=30?'r':dl<=90?'o':'g')}}
  const hxe=$('hx'+p.c);if(hxe){const ht=hxHTML(p);if(hxe.dataset.h!==ht){hxe.innerHTML=ht;hxe.dataset.h=ht}hxe.hidden=!ht}
  const lpx=lastX(p),lpe=$('lp'+p.c);if(lpe)lpe.textContent=lpx?`ล่าสุด ${lpx.p} · ${dmy(lpx.t)}`:'';
@@ -376,8 +380,9 @@ $('list').addEventListener('input',ev=>{
  if(t.dataset.t==='p')e.p=t.value===''?null:n(t.value);
  else if(t.dataset.t==='a'){e.a=e.a||['',''];const i=+t.dataset.i;e.a[i]=t.value;const oi=1-i,ot=t.closest('.in3').querySelector(`input[data-t="a"][data-i="${oi}"]`);
   const nv=t.value===''?'':(i===0?+(n(t.value)/p.u).toFixed(4):+(n(t.value)*p.u).toFixed(2));e.a[oi]=String(nv);ot.value=nv}
+ else if(t.dataset.t==='np'){e.n=e.n||['','',''];const cd=t.closest('.card'),v=[0,1,2].map(i=>cd.querySelector(`input[data-t="np"][data-i="${i}"]`).value.trim());e.n[2]=v.some(x=>x!=='')?v.join('|'):''}
  else{e[t.dataset.t][+t.dataset.i]=t.value;
-  if(t.dataset.t==='n'&&t.dataset.i==='0'){const cd=t.closest('.card');if(t.value!=='expiry'){e.n[1]='';cd.querySelector('input[data-t="n"][data-i="1"]').value=''}if(t.value!=='other'){e.n[2]='';cd.querySelector('input[data-t="n"][data-i="2"]').value=''}}}
+  if(t.dataset.t==='n'&&t.dataset.i==='0'){const cd=t.closest('.card');if(t.value!=='expiry'){e.n[1]='';cd.querySelector('input[data-t="n"][data-i="1"]').value=''}if(t.value!=='other'){e.n[2]='';cd.querySelector('input[data-t="n"][data-i="2"]').value='';cd.querySelectorAll('input[data-t="np"]').forEach(x=>{x.value=''})}}}
  save(c);upd(p);total()
 });
 $('list').addEventListener('toggle',ev=>{const d=ev.target;if(d.tagName!=='DETAILS'||!d.dataset.c)return;const k=cur()+'|'+d.dataset.c,S=d.classList.contains('adj')?AOPEN:HXOPEN;if(d.open)S.add(k);else S.delete(k)},true);
